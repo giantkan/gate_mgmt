@@ -28,9 +28,12 @@ def safe_korean_filename(name):
 app = Flask(__name__)
 
 # --- 보안 및 시스템 설정 ---
-app.secret_key = "change_this_secret_key_to_random_string"  # 세션 암호화 키
-ADMIN_ID = "admin"  # 관리자 아이디
-ADMIN_PASSWORD = "password1234"  # 관리자 비밀번호 (운영 전 반드시 변경)
+from dotenv import load_dotenv
+load_dotenv()
+
+app.secret_key = os.getenv("SECRET_KEY")  # 세션 암호화 키
+ADMIN_ID = os.getenv("ADMIN_ID")  # 관리자 아이디
+ADMIN_PASSWORD = os.getenv("ADMIN_PASSWORD")  # 관리자 비밀번호 (운영 전 반드시 변경)
 
 DB_PATH = "known_faces"
 LOG_DB_FILE = "access_logs.db"
@@ -356,8 +359,7 @@ def index():
         conn.close()
         
         # for test start
-        for i in logs:
-           print(logs[1], logs[-1])
+        #print(logs[0], logs[-1])
         # for test end
 
     return render_template_string(
