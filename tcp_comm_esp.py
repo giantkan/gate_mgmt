@@ -25,11 +25,11 @@ ESP32 MicroPython 코드 (연결 실패 시 자동 리셋)
 import network
 import time
 import machine
-import asyncio
+import uasyncio as asyncio  
 
 # 1. 설정값
-SSID = "와이파이_이름"
-PASSWORD = "와이파이_비밀번호"
+SSID = "jangs"
+PASSWORD = "aaaaaaaa"
 WIFI_TIMEOUT = 10  # 초기 Wi-Fi 연결 대기 시간(초)
 PORT = 8080
 

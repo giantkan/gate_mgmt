@@ -1,6 +1,6 @@
 import socket
 
-ESP_IP = "192.168.0.100"  # ESP32에서 출력된 IP 주소로 변경
+ESP_IP = "10.92.252.244"  # ESP32에서 출력된 IP 주소로 변경
 PORT = 8080
 
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
